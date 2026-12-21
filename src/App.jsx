@@ -1,43 +1,21 @@
-import { useState } from "react";
+import { useState } from "react"
 
-const Appfrom = () => {
-  const today = new Date();
-  const todayDate = [
-    today.getFullYear(),
-    String(today.getMonth() + 1).padStart(2, "0"),
-    String(today.getDate()).padStart(2, "0")
-  ].join("-");
-
-  const [input, setInput] = useState({
-    rollno: "121",
-    name: "raj",
-    city: "indore",
-    fees: "34500",
-    date: todayDate
-  });
-
-  const handleInput = (e) => {
-    const name = e.target.name;
-    const value = e.target.value;
-    setInput(values => ({ ...values, [name]: value }));
-  };
-
-  return (
+const App=()=>{
+  const [name, setName] = useState("");
+  const [city, setCity] = useState("");
+  const handleSubmit=()=>{
+    console.log({name:name,city:city});
+  }
+  return(
     <>
-      <h1>Application Form</h1>
-      Enter rollno : <input type="text" name="rollno" value={input.rollno} onChange={handleInput}/>
+      <h1>Registration Form</h1>
+      Enter name : <input type="text" value={name} onChange={(e)=>{setName(e.target.value)}}/>
       <br />
-      Enter name : <input type="text" name="name" value={input.name} onChange={handleInput}/>
+      Enter city : <input type="text" value={city} onChange={(e)=>{setCity(e.target.value)}}/>
       <br />
-      Enter city : <input type="text" name="city" value={input.city} onChange={handleInput}/>
-      <br />
-      Enter fees : <input type="text" name="fees" value={input.fees} onChange={handleInput}/>
-      <br />
-      Date : <input type="date" name="date" value={input.date} onChange={handleInput}/>
-      <br />
-      <button onClick={() => console.log(input)}>Save</button>
+      <button onClick={handleSubmit}>Save</button>
     </>
-  );
-};
+  )
+}
 
-export default Appfrom;
+export default App;
