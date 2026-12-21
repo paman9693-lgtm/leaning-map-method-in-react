@@ -1,35 +1,33 @@
-const App = () => {
-  const student = [
-    { rollno: 121, name: "raju", city: "Bhopal" },
-    { rollno: 122, name: "sanju", city: "Indore" },
-    { rollno: 123, name: "rohan", city: "Satna" },
-    { rollno: 124, name: "Mohansh", city: "Jabalpur" },
-    { rollno: 125, name: "Chatur", city: "Rewa" },
-  ];
+import { useState } from "react";
 
-  const ans = student.map((index) => (
-    <tr key={index.rollno}>
-      <td>{index.rollno}</td>
-      <td>{index.name}</td>
-      <td>{index.city}</td>
-    </tr>
-  ));
+const Appfrom = () => {
+  const [input, setInput] = useState({
+    rollno: "121",
+    name: "raj",
+    city: "indore",
+    fees: "34500"
+  });
+
+  const handleInput = (e) => {
+    const name = e.target.name;
+    const value = e.target.value;
+    setInput(values => ({ ...values, [name]: value }));
+  };
 
   return (
     <>
-      <h1>Welcome to My App</h1>
-      <table align="center" bgcolor="pink" width="700" border="1">
-        <thead>
-          <tr bgcolor="orange">
-            <th>Roll No.</th>
-            <th>Name</th>
-            <th>City</th>
-          </tr>
-        </thead>
-        <tbody>{ans}</tbody>
-      </table>
+      <h1>Application Form</h1>
+      Enter rollno : <input type="text" name="rollno" value={input.rollno} onChange={handleInput}/>
+      <br />
+      Enter name : <input type="text" name="name" value={input.name} onChange={handleInput}/>
+      <br />
+      Enter city : <input type="text" name="city" value={input.city} onChange={handleInput}/>
+      <br />
+      Enter fees : <input type="text" name="fees" value={input.fees} onChange={handleInput}/>
+      <br />
+      <button onClick={() => console.log(input)}>Save</button>
     </>
   );
 };
 
-export default App;
+export default Appfrom;
