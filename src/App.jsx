@@ -1,11 +1,19 @@
 import { useState } from "react";
 
 const Appfrom = () => {
+  const today = new Date();
+  const todayDate = [
+    today.getFullYear(),
+    String(today.getMonth() + 1).padStart(2, "0"),
+    String(today.getDate()).padStart(2, "0")
+  ].join("-");
+
   const [input, setInput] = useState({
     rollno: "121",
     name: "raj",
     city: "indore",
-    fees: "34500"
+    fees: "34500",
+    date: todayDate
   });
 
   const handleInput = (e) => {
@@ -24,6 +32,8 @@ const Appfrom = () => {
       Enter city : <input type="text" name="city" value={input.city} onChange={handleInput}/>
       <br />
       Enter fees : <input type="text" name="fees" value={input.fees} onChange={handleInput}/>
+      <br />
+      Date : <input type="date" name="date" value={input.date} onChange={handleInput}/>
       <br />
       <button onClick={() => console.log(input)}>Save</button>
     </>
